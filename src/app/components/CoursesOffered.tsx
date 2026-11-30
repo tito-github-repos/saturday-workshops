@@ -22,7 +22,58 @@ import PayNowModal from "./Paynowmodal";
 // Shared header style so every card header has the same height
 const HEADER_MIN_HEIGHT = 72;
 
+// Card order: Maths Grand Tour, Essential Math Skills, then the others.
+// (General Info is rendered separately, before this list.)
 const workshops = [
+  {
+    slug: "maths-grand-tour" as CourseSlug,
+    badge: "π",
+    badgeColor: "#0284c7",
+    badgeBg: "var(--white)",
+    badgeBorder: "1px solid rgb(186, 230, 253)",
+    badgeShadow: "rgba(2, 132, 199, 0.094) 0px 2px 10px",
+    title: "Maths – The Grand Tour",
+    titleColor: "#0284c7",
+    subTitleColor: "rgb(107, 114, 128)",
+    description: "Speed. Applications. Q&A.",
+    learnItems: [
+      "Speed Calculation Techniques",
+      "Real Life Applications of Every Topic in Mathematics",
+      "Question & Answer Session about Maths",
+    ],
+    frequency: "All Saturdays",
+    cardBg: "#f0f9ff",
+    accentColor: "#0284c7",
+    headerBg: "#f0f9ff",
+    cardShadow: "rgba(2, 132, 199, 0.133) 0px 20px 48px",
+    cardHoverColor: "rgb(2, 132, 199)",
+  },
+  {
+    slug: "essential-math-skills" as CourseSlug,
+    badge: "123",
+    badgeColor: "var(--secondary)",
+    badgeBg: "var(--white)",
+    badgeBorder: "1px solid rgb(221, 214, 254)",
+    badgeShadow: "rgba(124, 58, 237, 0.094) 0px 2px 10px",
+    title: "Essential Math Skills",
+    titleColor: "var(--secondary)",
+    subTitleColor: "rgb(107, 114, 128)",
+    description: "Arithmetic. Algebra. Geometry.",
+    learnItems: [
+      "Simple & Compound Interest",
+      "Present & Future Value",
+      "Depreciation & EMIs",
+      "Percentages & Averages",
+      "Ratios & Mixtures",
+      "Profit, Loss & Discounts",
+    ],
+    frequency: "All Saturdays",
+    cardBg: "var(--secondary-light)",
+    accentColor: "var(--secondary)",
+    headerBg: "var(--secondary-light)",
+    cardShadow: "rgba(124, 58, 237, 0.133) 0px 20px 48px",
+    cardHoverColor: "rgb(124, 58, 237)",
+  },
   {
     slug: "english-language-design" as CourseSlug,
     badge: "Aa",
@@ -119,32 +170,6 @@ const workshops = [
     cardShadow: "rgba(225, 29, 72, 0.133) 0px 20px 48px",
     cardHoverColor: "rgb(225, 29, 72)",
   },
-  {
-    slug: "essential-math-skills" as CourseSlug,
-    badge: "123",
-    badgeColor: "var(--secondary)",
-    badgeBg: "var(--white)",
-    badgeBorder: "1px solid rgb(221, 214, 254)",
-    badgeShadow: "rgba(124, 58, 237, 0.094) 0px 2px 10px",
-    title: "Essential Math Skills",
-    titleColor: "var(--secondary)",
-    subTitleColor: "rgb(107, 114, 128)",
-    description: "Arithmetic. Algebra. Geometry.",
-    learnItems: [
-      "Simple & Compound Interest",
-      "Present & Future Value",
-      "Depreciation & EMIs",
-      "Percentages & Averages",
-      "Ratios & Mixtures",
-      "Profit, Loss & Discounts",
-    ],
-    frequency: "All Saturdays",
-    cardBg: "var(--secondary-light)",
-    accentColor: "var(--secondary)",
-    headerBg: "var(--secondary-light)",
-    cardShadow: "rgba(124, 58, 237, 0.133) 0px 20px 48px",
-    cardHoverColor: "rgb(124, 58, 237)",
-  },
 ];
 
 // ---- General Info card style config (mirrors workshops styling) ----
@@ -195,9 +220,9 @@ export default function SaturdayWorkshops() {
           </Typography>
         </Stack>
 
-        <Grid container spacing={3}>
+        <Grid container spacing={3} sx={{ justifyContent: "center" }}>
           {/* General Info card (first) */}
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <Card
               elevation={0}
               sx={{
@@ -388,7 +413,7 @@ export default function SaturdayWorkshops() {
 
           {/* Workshop cards */}
           {workshops.map((w) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={w.slug}>
+            <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={w.slug}>
               <Card
                 elevation={0}
                 sx={{

@@ -7,6 +7,8 @@ import {
   sendAdminNotification,
   sendStudentConfirmation,
 } from "@/lib/email";
+import { COURSES, isCourseSlug } from "@/lib/courses";
+import { getUpcomingSaturdays } from "@/lib/saturdays";
 
 /** Strips all HTML/script content, leaving plain text only. */
 function sanitizeText(value: string): string {
@@ -51,6 +53,7 @@ export async function POST(req: NextRequest) {
       date,
       course,
       message,
+      termsAccepted,
       website,
       turnstileToken,
     } = body;
@@ -100,11 +103,44 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // The student must have ticked the Terms & Privacy checkbox
+    if (termsAccepted !== true) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please accept the Terms & Conditions and Privacy Policy.",
+        },
+        { status: 400 },
+      );
+    }
+
+    // The browser sends a slug; only accept ones in the shared course list
+    if (!isCourseSlug(course)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please select a valid course.",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Only upcoming Saturdays can be booked
+    if (!getUpcomingSaturdays().includes(date)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please select an upcoming Saturday.",
+        },
+        { status: 400 },
+      );
+    }
+
     // 4. Sanitize input before persisting
     const sanitizedName = sanitizeText(name);
     const sanitizedEmail = sanitizeText(email).toLowerCase();
     const sanitizedPhone = sanitizeText(phone);
-    const sanitizedCourse = sanitizeText(course);
+    const courseTitle = COURSES[course].title;
     const sanitizedMessage = message ? sanitizeText(message) : null;
 
     // Save registration
@@ -114,7 +150,7 @@ export async function POST(req: NextRequest) {
         email: sanitizedEmail,
         phoneNumber: sanitizedPhone,
         workshopDate: new Date(date),
-        course: sanitizedCourse,
+        course: courseTitle,
         message: sanitizedMessage,
       },
     });

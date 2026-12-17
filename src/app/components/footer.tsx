@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Box, Typography, Stack, IconButton, Divider } from "@mui/material";
+import { Box, Typography, Stack, IconButton } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
@@ -56,7 +56,7 @@ function LegalLinks({ fontSize = "13.5px" }: { fontSize?: string }) {
 function SocialIcons() {
   return (
     <Stack direction="row" spacing={1}>
-      {socials.map((s) => (
+      {/* {socials.map((s) => (
         <IconButton
           key={s.label}
           href={s.href}
@@ -85,7 +85,7 @@ function SocialIcons() {
         >
           {s.icon}
         </IconButton>
-      ))}
+      ))} */}
     </Stack>
   );
 }
@@ -100,61 +100,26 @@ export default function Footer() {
         borderTop: "1px solid rgba(255,255,255,0.08)",
       }}
     >
-      <Box
+      {/* One layout for all screens: a row on desktop, stacked on mobile */}
+      <Stack
+        direction={{ xs: "column-reverse", md: "row" }}
+        spacing={2.5}
         sx={{
+          alignItems: "center",
+          justifyContent: "space-between",
+          textAlign: "center",
           maxWidth: "1200px",
           mx: "auto",
           px: { xs: 3, sm: 4, md: 3 },
           py: { xs: 4, md: 3.5 },
         }}
       >
-        <Box
-          sx={{
-            display: { xs: "none", md: "grid" },
-            gridTemplateColumns: "1fr auto 1fr",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: "13.5px",
-              fontWeight: 400,
-              opacity: 0.5,
-              whiteSpace: "nowrap",
-              letterSpacing: "0.01em",
-            }}
-          >
-            © 2026 Saturday Workshops. All Rights Reserved.
-          </Typography>
-
-          <Box sx={{ justifySelf: "center" }}>
-            <SocialIcons />
-          </Box>
-
-          <Box sx={{ justifySelf: "end" }}>
-            <LegalLinks />
-          </Box>
-        </Box>
-
-        <Stack
-          spacing={2.5}
-          sx={{
-            display: { xs: "flex", md: "none" },
-            alignItems: "center",
-            textAlign: "center",
-          }}
-        >
-          <SocialIcons />
-
-          <Divider sx={{ width: "100%", borderColor: "rgba(255,255,255,0.08)" }} />
-
-          <LegalLinks fontSize="13px" />
-
-          <Typography sx={{ fontSize: "12px", opacity: 0.45 }}>
-            © 2026 Saturday Workshops. All Rights Reserved.
-          </Typography>
-        </Stack>
-      </Box>
+        <Typography sx={{ fontSize: "13px", opacity: 0.5 }}>
+          © 2026 Saturday Workshops. All Rights Reserved.
+        </Typography>
+        <SocialIcons />
+        <LegalLinks />
+      </Stack>
     </Box>
   );
 }

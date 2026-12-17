@@ -1,3 +1,4 @@
+//src\lib\courses.ts
 // Single source of truth for courses. Used by cards, modal AND server routes.
 // The server always takes the price from here, never from the browser.
 // One-time payment, per person, per course.

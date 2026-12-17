@@ -79,7 +79,7 @@ export default function StudentConfirmation({
                 </Text>
 
                 <Text>
-                  <strong>Workshop Date:</strong> {workshopDate}
+                  <strong>Preferred Saturday:</strong> {workshopDate}
                 </Text>
               </Column>
             </Row>

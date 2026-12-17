@@ -1,3 +1,4 @@
+//src\app\components\formbooking.tsx
 "use client";
 
 import { useRef, useState, type ChangeEvent } from "react";
@@ -8,8 +9,12 @@ import {
   Button,
   Card,
   CardContent,
+  Checkbox,
   Collapse,
+  FormControlLabel,
+  FormHelperText,
   Grid,
+  Link as MuiLink,
   MenuItem,
   Stack,
   TextField,
@@ -29,6 +34,9 @@ import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlin
 import Groups2OutlinedIcon from "@mui/icons-material/Groups2Outlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
+
+import { COURSES } from "../../lib/courses";
+import { getUpcomingSaturdays } from "../../lib/saturdays";
 
 interface Benefit {
   title: string;
@@ -64,13 +72,11 @@ const benefits: Benefit[] = [
   },
 ];
 
-const courseOptions = [
-  { value: "English Lanuage Design", label: "English Language Design" },
-  { value: "One Day Vocabulary", label: "One Day Vocabulary" },
-  { value: "One Day Grammar Rules", label: "One Day Grammar Rules" },
-  { value: "One Day RC", label: "One Day RC" },
-  { value: "Essential Math Skills", label: "Essential Math Skills" },
-];
+// Built from the shared course list, so the form always matches the catalogue
+const courseOptions = Object.entries(COURSES).map(([slug, course]) => ({
+  value: slug,
+  label: course.title,
+}));
 
 interface FormState {
   name: string;
@@ -79,6 +85,7 @@ interface FormState {
   date: string;
   course: string;
   message: string;
+  termsAccepted: boolean; // must be ticked before submitting
   website: string; // honeypot — must stay empty for real users
 }
 
@@ -89,18 +96,20 @@ const initialFormState: FormState = {
   date: "",
   course: "",
   message: "",
+  termsAccepted: false,
   website: "",
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
-const getTodayDateString = () => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
+const formatDate = (value: string) =>
+  new Date(value).toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 const validationSchema = yup.object({
   name: yup
@@ -123,13 +132,14 @@ const validationSchema = yup.object({
     .string()
     .trim()
     .required("Please select a date")
-    .test("not-in-past", "Please select today or a future date", (value) => {
-      if (!value) return false;
-      const todayStr = getTodayDateString();
-      return value >= todayStr;
-    }),
+    .test("upcoming-saturday", "Please select an upcoming Saturday", (value) =>
+      getUpcomingSaturdays().includes(value ?? ""),
+    ),
   course: yup.string().trim().required("Please select a course"),
   message: yup.string().optional(),
+  termsAccepted: yup
+    .boolean()
+    .oneOf([true], "Please accept the Terms & Conditions and Privacy Policy to continue"),
 });
 
 export default function FormBooking() {
@@ -280,8 +290,8 @@ export default function FormBooking() {
                   }}
                   aria-hidden="true"
                 >
-                  <TextField
-                    label="Website"
+                  <input
+                    type="text"
                     name="website"
                     tabIndex={-1}
                     autoComplete="off"
@@ -296,7 +306,8 @@ export default function FormBooking() {
                   <TextField
                     fullWidth
                     size="small"
-                    placeholder="Your Name*"
+                    label="Your Name"
+                    required
                     value={formData.name}
                     onChange={handleChange("name")}
                     error={!!errors.name}
@@ -315,7 +326,8 @@ export default function FormBooking() {
                   <TextField
                     fullWidth
                     size="small"
-                    placeholder="Email Address*"
+                    label="Email Address"
+                    required
                     value={formData.email}
                     onChange={handleChange("email")}
                     error={!!errors.email}
@@ -334,7 +346,8 @@ export default function FormBooking() {
                   <TextField
                     fullWidth
                     size="small"
-                    placeholder="10-digit Phone Number*"
+                    label="10-digit Phone Number"
+                    required
                     value={formData.phone}
                     onChange={handleChange("phone")}
                     error={!!errors.phone}
@@ -352,23 +365,29 @@ export default function FormBooking() {
 
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField
+                    select
                     fullWidth
                     size="small"
-                    type="date"
+                    label="Workshop Date"
+                    required
                     value={formData.date}
                     onChange={handleChange("date")}
                     error={!!errors.date}
                     helperText={errors.date}
                     slotProps={{
-                      inputLabel: { shrink: true },
-                      htmlInput: { min: getTodayDateString() },
                       input: {
                         startAdornment: (
                           <CalendarTodayOutlinedIcon fontSize="small" sx={{ mr: 1, color: "#8a94a6" }} />
                         ),
                       },
                     }}
-                  />
+                  >
+                    {getUpcomingSaturdays().map((date) => (
+                      <MenuItem key={date} value={date}>
+                        {formatDate(date)}
+                      </MenuItem>
+                    ))}
+                  </TextField>
                 </Grid>
 
                 <Grid size={12}>
@@ -376,6 +395,8 @@ export default function FormBooking() {
                     select
                     fullWidth
                     size="small"
+                    label="Course"
+                    required
                     value={formData.course}
                     onChange={handleChange("course")}
                     error={!!errors.course}
@@ -402,7 +423,7 @@ export default function FormBooking() {
                     fullWidth
                     multiline
                     rows={3}
-                    placeholder="Write a Message (Optional)"
+                    label="Message (Optional)"
                     value={formData.message}
                     onChange={handleChange("message")}
                     slotProps={{
@@ -416,6 +437,45 @@ export default function FormBooking() {
                       },
                     }}
                   />
+                </Grid>
+
+                {/* Consent — required before submitting */}
+                <Grid size={12}>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        size="small"
+                        checked={formData.termsAccepted}
+                        onChange={(e) => {
+                          setFormData((prev) => ({ ...prev, termsAccepted: e.target.checked }));
+                          if (errors.termsAccepted) {
+                            setErrors((prev) => ({ ...prev, termsAccepted: undefined }));
+                          }
+                        }}
+                      />
+                    }
+                    label={
+                      <Typography sx={{ fontSize: 13.5 }}>
+                        I agree to the{" "}
+                        <MuiLink href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">
+                          Terms &amp; Conditions
+                        </MuiLink>{" "}
+                        and{" "}
+                        <MuiLink href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                          Privacy Policy
+                        </MuiLink>
+                        , and I agree to be contacted by phone about my workshop.*
+                      </Typography>
+                    }
+                  />
+                  {errors.termsAccepted && (
+                    <FormHelperText error sx={{ ml: 1.75 }}>
+                      {errors.termsAccepted}
+                    </FormHelperText>
+                  )}
+                  <Typography sx={{ fontSize: 12.5, color: "text.secondary", ml: 1.75, mt: 0.5 }}>
+                    If the student is under 18, a parent or guardian should fill in this form.
+                  </Typography>
                 </Grid>
 
                 {/* Cloudflare Turnstile */}

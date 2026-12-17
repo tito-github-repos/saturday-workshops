@@ -5,9 +5,28 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/footer";
 import DisableCopy from "./components/DisableCopy";
 
+const siteUrl = "https://www.saturdayworkshops.com";
+const siteTitle = "SaturdayWorkshops-Life Skills Learning";
+const siteDescription = "We're here to help you succeed";
+
 export const metadata: Metadata = {
-  title: "SaturdayWorkshops-Life Skills Learning",
-  description: "We're here to help you succeed",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  // Home page canonical. Every other page sets its own `alternates.canonical`.
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: "Saturday Workshops",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

@@ -462,9 +462,9 @@ export default function FormBooking() {
                         </MuiLink>{" "}
                         and{" "}
                         <MuiLink href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-                          Privacy Policy
+                          Privacy Policy.
                         </MuiLink>
-                        , and I agree to be contacted by phone about my workshop.*
+                        {/* , and I agree to be contacted by phone about my workshop.* */}
                       </Typography>
                     }
                   />

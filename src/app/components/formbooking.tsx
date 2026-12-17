@@ -368,8 +368,7 @@ export default function FormBooking() {
                     select
                     fullWidth
                     size="small"
-                    label="Preferable Workshop Date"
-                    // label="Workshop Date"
+                    label="Workshop Date"
                     required
                     value={formData.date}
                     onChange={handleChange("date")}
@@ -465,7 +464,7 @@ export default function FormBooking() {
                         <MuiLink href="/privacy-policy" target="_blank" rel="noopener noreferrer">
                           Privacy Policy
                         </MuiLink>
-                        {/* , and I agree to be contacted by phone about my workshop.* */}
+                        , and I agree to be contacted by phone about my workshop.*
                       </Typography>
                     }
                   />

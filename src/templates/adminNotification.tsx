@@ -85,7 +85,7 @@ export default function AdminNotification({
                 </Text>
 
                 <Text>
-                  <strong>Workshop Date:</strong> {workshopDate}
+                  <strong>Preferred Saturday:</strong> {workshopDate}
                 </Text>
 
                 <Text>

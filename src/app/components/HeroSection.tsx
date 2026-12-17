@@ -99,7 +99,7 @@ export default function HeroSection() {
             Practical and pragmatic skills turn abstract knowledge into
             real-world action, helping you solve problems, adapt to change, and
             handle daily obstacles with less stress. <br />
-            Saturdayworkshops conducts such workshops on Saturdays.
+            Saturday Workshops conducts such workshops on Saturdays.
           </Typography>
 
           <Box
@@ -222,7 +222,7 @@ export default function HeroSection() {
         >
           <Box
             component="img"
-            src="/img/herosec_image.png"
+            src="/img/herosec_image.webp"
             alt="Student learning at a workshop"
             sx={{
               position: "relative",

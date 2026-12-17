@@ -40,21 +40,26 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(pathname);
+  const [lastPathname, setLastPathname] = useState<string>(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const frame = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Keep active state in sync with real route changes (Home / Appointment)
-  useEffect(() => {
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setActiveHref(pathname);
-  }, [pathname]);
+  }
 
   const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
+    e: { preventDefault: () => void },
     href: string
   ) => {
     setMenuOpen(false);
@@ -82,6 +87,7 @@ export default function Header() {
           key={link.label}
           component={Link}
           href={link.href}
+          aria-current={isActive ? "true" : undefined}
           onClick={(e: React.MouseEvent<HTMLAnchorElement>) =>
             handleNavClick(e, link.href)
           }
@@ -163,10 +169,20 @@ export default function Header() {
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
+          role="link"
+          tabIndex={0}
+          aria-label="Saturday Workshops home"
           sx={{ display: "flex", alignItems: "center", gap: 1, cursor: "pointer" }}
           onClick={() => {
             setActiveHref("/");
             router.push("/");
+          }}
+          onKeyDown={(e: React.KeyboardEvent) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setActiveHref("/");
+              router.push("/");
+            }
           }}
         >
           <motion.div
@@ -197,6 +213,8 @@ export default function Header() {
         </MotionBox>
 
         <Stack
+          component="nav"
+          aria-label="Main navigation"
           direction="row"
           spacing={0.5}
           sx={{ display: { xs: "none", md: "flex" }, position: "relative" }}
@@ -205,7 +223,7 @@ export default function Header() {
         </Stack>
 
         <MotionButton
-          onClick={(e) => handleNavClick(e as any, "#appointment")}
+          onClick={(e) => handleNavClick(e, "#appointment")}
           whileHover={{ scale: 1.04, boxShadow: "0 8px 20px rgba(22,163,74,0.35)" }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 400, damping: 20 }}
@@ -229,6 +247,9 @@ export default function Header() {
 
         <IconButton
           onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
           sx={{
             display: { xs: "flex", md: "none" },
             color: "var(--primary)",
@@ -240,24 +261,23 @@ export default function Header() {
         </IconButton>
       </Toolbar>
 
+      {/* Drawer closes on Escape by default (MUI Modal) */}
       <Drawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
         <Box sx={{ width: 280, p: 2, display: "flex", flexDirection: "column", height: "100%" }}>
           <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-            <IconButton onClick={() => setMenuOpen(false)}>
+            <IconButton onClick={() => setMenuOpen(false)} aria-label="Close menu">
               <CloseIcon />
             </IconButton>
           </Box>
 
-          <Stack spacing={1}>{renderLinks(true)}</Stack>
+          <Stack component="nav" aria-label="Mobile navigation" spacing={1}>
+            {renderLinks(true)}
+          </Stack>
 
           <Box sx={{ mt: "auto" }}>
             <Button
               fullWidth
-              onClick={() => {
-                setMenuOpen(false);
-                setActiveHref("/appointment");
-                router.push("/appointment");
-              }}
+              onClick={(e) => handleNavClick(e, "#appointment")}
               variant="contained"
               startIcon={<CalendarMonthIcon />}
               sx={{

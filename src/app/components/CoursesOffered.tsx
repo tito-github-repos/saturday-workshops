@@ -297,7 +297,7 @@ export default function SaturdayWorkshops() {
                         fontSize: { xs: "0.8rem", md: "0.7rem" },
                       }}
                     >
-                      (Applicable to every Workshops)
+                      (Applicable to every workshop)
                     </Typography>
                   </Box>
                 </Stack>
@@ -320,7 +320,7 @@ export default function SaturdayWorkshops() {
                 >
                   If any academic institution, government office, private
                   company, or association wants to conduct the sessions in their
-                  premises,contact us.
+                  premises, please contact us.
                 </Typography>
 
                 <Stack spacing={1} sx={{ mb: 1.5 }}>
@@ -362,7 +362,7 @@ export default function SaturdayWorkshops() {
                     variant="body2"
                     sx={{ fontSize: 12.5, fontWeight: 600 }}
                   >
-                    It is a 5–6 hours session.
+                    Each session is 5–6 hours long.
                   </Typography>
                 </Stack>
 

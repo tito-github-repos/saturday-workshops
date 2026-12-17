@@ -6,23 +6,33 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import ChatBubbleOutlineOutlinedIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 
 interface ContactInfoItem {
   title: string;
   lines: string[];
   icon: React.ReactNode;
+  href?: string;
 }
 
 const contactInfo: ContactInfoItem[] = [
   {
     title: "Call Us",
     lines: ["+91 9499953257"],
+    href: "tel:+919499953257",
     icon: <PhoneOutlinedIcon fontSize="small" />,
   },
   {
     title: "Email Us",
     lines: ["eacg.consulting@gmail.com"],
+    href: "mailto:eacg.consulting@gmail.com",
     icon: <EmailOutlinedIcon fontSize="small" />,
+  },
+  {
+    title: "WhatsApp",
+    lines: ["+91 9499953257"],
+    href: "https://wa.me/919499953257",
+    icon: <WhatsAppIcon fontSize="small" />,
   },
   {
     title: "Address",
@@ -118,7 +128,13 @@ export default function GetInTouch() {
                         color="text.secondary"
                         sx={{ mt: 0.2 }}
                       >
-                        {line}
+                        {item.href ? (
+                          <Box component="a" href={item.href} sx={{ color: "inherit" }}>
+                            {line}
+                          </Box>
+                        ) : (
+                          line
+                        )}
                       </Typography>
                     ))}
                   </Box>
@@ -142,6 +158,7 @@ export default function GetInTouch() {
           >
             <Box
               component="iframe"
+              title="Saturday Workshops location map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.112059697217!2d80.17555687471508!3d13.02853531362822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5261629a0e3859%3A0x4989aba0fb39a0ae!2sLumieres%20Enclave!5e0!3m2!1sen!2sin!4v1750572770610!5m2!1sen!2sin"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

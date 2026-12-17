@@ -159,7 +159,7 @@ export default function GetInTouch() {
             <Box
               component="iframe"
               title="Saturday Workshops location map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.112059697217!2d80.17555687471508!3d13.02853531362822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5261629a0e3859%3A0x4989aba0fb39a0ae!2sLumieres%20Enclave!5e0!3m2!1sen!2sin!4v1750572770610!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3887.111917626962!2d80.17557677367259!3d13.02854436363032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sB4%2C%20Lumiers%20Enclave%2C%20%235%2F1092%2C%20Giri%20Nagar%20Main%20Road%2C%20Ramapuram%2C%20Chennai%20-%20600089!5e0!3m2!1sen!2sin!4v1797505762623!5m2!1sen!2sin"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               sx={{
